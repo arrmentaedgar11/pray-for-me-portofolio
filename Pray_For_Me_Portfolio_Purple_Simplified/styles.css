@@ -1,0 +1,1271 @@
+/* Load the site fonts. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+/* Set the look and spacing for :root. */
+:root {
+  --bg: #090611;
+  --bg2: #100d23;
+  --surface: #17122e;
+  --surface2: #1d173b;
+  --ink: #f4efff;
+  --muted: #91a0b7;
+  --line: #382c57;
+  --cyan: #b78aff;
+  --purple: #b89cff;
+  --green: #8be7b2;
+  --blue: #9188ff;
+  --mono: "JetBrains Mono",Consolas,monospace;
+  --sans: "DM Sans",Arial,sans-serif;
+  --heading: "Space Grotesk",Arial,sans-serif;
+}
+
+/* Set the look and spacing for *. */
+* {
+  box-sizing: border-box;
+}
+
+/* Set the look and spacing for html. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Set the look and spacing for body. */
+body {
+  margin: 0; /* Outside spacing. */
+  background: var(--bg); /* Background style. */
+  color: var(--ink); /* Text color. */
+  font: 16px/1.65 var(--sans); /* Text style. */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Set the look and spacing for a. */
+a {
+  color: inherit; /* Text color. */
+}
+
+/* Set the look and spacing for button. */
+button {
+  font: inherit; /* Text style. */
+}
+
+/* Set the look and spacing for ::selection. */
+::selection {
+  background: #b78aff4a; /* Background style. */
+  color: white; /* Text color. */
+}
+
+/* Set the look and spacing for .container. */
+.container {
+  width: min(1160px,calc(100% - 56px)); /* Element width. */
+  margin: 0 auto; /* Outside spacing. */
+}
+
+/* Set the look and spacing for .skip. */
+.skip {
+  position: absolute; /* Position on page. */
+  left: 1rem;
+  top: -100px;
+  background: white; /* Background style. */
+  color: black; /* Text color. */
+  z-index: 100;
+  padding: 8px; /* Inside spacing. */
+}
+
+/* Set the look and spacing for .skip:focus. */
+.skip:focus {
+  top: 8px;
+}
+
+/* Set the look and spacing for .site-header. */
+.site-header {
+  background: rgba(9,14,26,.84); /* Background style. */
+  border-bottom: 1px solid #3b2d55aa;
+  position: sticky; /* Position on page. */
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(18px);
+}
+
+/* Set the look and spacing for .header-inner. */
+.header-inner {
+  min-height: 76px;
+  display: flex; /* Layout. */
+  align-items: center; /* Vertical alignment. */
+  justify-content: space-between; /* Content alignment. */
+  gap: 20px; /* Space between items. */
+}
+
+/* Set the look and spacing for .brand. */
+.brand {
+  text-decoration: none;
+  display: flex; /* Layout. */
+  align-items: center; /* Vertical alignment. */
+  gap: 11px; /* Space between items. */
+  font: 700 17px/1.1 var(--heading); /* Text style. */
+  letter-spacing: -.04em; /* Letter spacing. */
+  white-space: nowrap;
+}
+
+/* Set the look and spacing for .brand-accent. */
+.brand-accent {
+  color: var(--cyan); /* Text color. */
+}
+
+/* Set the look and spacing for .brand small. */
+.brand small {
+  display: block; /* Layout. */
+  font: 500 8px var(--mono); /* Text style. */
+  color: #667991; /* Text color. */
+  letter-spacing: .09em; /* Letter spacing. */
+  margin-top: 6px;
+}
+
+/* Set the look and spacing for .brand-icon. */
+.brand-icon {
+  width: 40px; /* Element width. */
+  height: 40px; /* Element height. */
+  background: #142436; /* Background style. */
+  border: 1px solid #633d95; /* Border style. */
+  border-radius: 10px; /* Rounded corners. */
+  display: grid; /* Layout. */
+  place-items: center;
+  color: var(--cyan); /* Text color. */
+  font: 700 16px var(--mono); /* Text style. */
+}
+
+/* Set the look and spacing for nav. */
+nav {
+  display: flex; /* Layout. */
+  align-items: center; /* Vertical alignment. */
+  gap: 22px; /* Space between items. */
+}
+
+/* Set the look and spacing for nav a. */
+nav a {
+  text-decoration: none;
+  font: 500 12px var(--sans); /* Text style. */
+  color: #b1a6cc; /* Text color. */
+}
+
+/* Set the look and spacing for nav a:hover. */
+nav a:hover,nav a:focus-visible {
+  color: var(--cyan); /* Text color. */
+}
+
+/* Set the look and spacing for nav .nav-cta. */
+nav .nav-cta {
+  background: #2b1b4a; /* Background style. */
+  border: 1px solid #714aaf; /* Border style. */
+  color: var(--cyan); /* Text color. */
+  padding: 10px 16px; /* Inside spacing. */
+  border-radius: 7px; /* Rounded corners. */
+  font-weight: 700;
+}
+
+/* Set the look and spacing for nav .nav-cta:hover. */
+nav .nav-cta:hover {
+  background: #264754; /* Background style. */
+  color: white; /* Text color. */
+}
+
+/* Set the look and spacing for .menu-button. */
+.menu-button {
+  display: none; /* Layout. */
+  background: none; /* Background style. */
+  border: 0; /* Border style. */
+  color: white; /* Text color. */
+  font-size: 26px; /* Text size. */
+}
+
+/* Set the look and spacing for .hero. */
+.hero {
+  padding: 102px 0 87px; /* Inside spacing. */
+  overflow: hidden; /* Overflow behavior. */
+  position: relative; /* Position on page. */
+  background: radial-gradient(ellipse at 83% 30%,#2b1d5d 0%,transparent 40%),radial-gradient(ellipse at 40% 75%,#221a50 0%,transparent 44%),#090611; /* Background style. */
+}
+
+/* Set the look and spacing for .hero-grid-overlay. */
+.hero-grid-overlay {
+  pointer-events: none;
+  position: absolute; /* Position on page. */
+  inset: 0;
+  opacity: .29; /* Transparency. */
+  background-image: linear-gradient(#443466 1px,transparent 1px),linear-gradient(90deg,#443466 1px,transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom,black,transparent 92%);
+}
+
+/* Set the look and spacing for .hero-grid. */
+.hero-grid {
+  position: relative; /* Position on page. */
+  display: grid; /* Layout. */
+  grid-template-columns: 1.04fr .96fr; /* Grid columns. */
+  gap: 48px; /* Space between items. */
+  align-items: center; /* Vertical alignment. */
+}
+
+/* Set the look and spacing for .eyebrow. */
+.eyebrow,.kicker {
+  font: 600 11px var(--mono); /* Text style. */
+  letter-spacing: .13em; /* Letter spacing. */
+  color: var(--cyan); /* Text color. */
+}
+
+/* Set the look and spacing for .edition. */
+.edition {
+  color: #7688a6; /* Text color. */
+}
+
+/* Set the look and spacing for .live-dot. */
+.live-dot {
+  display: inline-block; /* Layout. */
+  width: 7px; /* Element width. */
+  height: 7px; /* Element height. */
+  background: #92e6bc; /* Background style. */
+  border-radius: 100%; /* Rounded corners. */
+  margin-right: 8px;
+  box-shadow: 0 0 12px #92e6bcaa; /* Shadow. */
+}
+
+/* Set the look and spacing for .hero h1. */
+.hero h1 {
+  font: 700 clamp(44px,5.1vw,72px)/1.11 var(--heading); /* Text style. */
+  letter-spacing: -.064em; /* Letter spacing. */
+  margin: 27px 0; /* Outside spacing. */
+}
+
+/* Set the look and spacing for .hero h1 span. */
+.hero h1 span {
+  background: linear-gradient(92deg,var(--cyan),#9a9dff); /* Background style. */
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent; /* Text color. */
+}
+
+/* Set the look and spacing for .hero-period. */
+.hero-period {
+  color: var(--cyan); /* Text color. */
+}
+
+/* Set the look and spacing for .lead. */
+.lead {
+  max-width: 530px;
+  color: #a2b0c9; /* Text color. */
+  font-size: 17px; /* Text size. */
+  line-height: 1.85; /* Line spacing. */
+}
+
+/* Set the look and spacing for .lead strong. */
+.lead strong {
+  color: #f2f6ff; /* Text color. */
+}
+
+/* Set the look and spacing for .hero-actions. */
+.hero-actions {
+  display: flex; /* Layout. */
+  gap: 12px; /* Space between items. */
+  flex-wrap: wrap;
+  margin: 32px 0 34px; /* Outside spacing. */
+}
+
+/* Set the look and spacing for .button. */
+.button {
+  text-decoration: none;
+  display: inline-flex; /* Layout. */
+  align-items: center; /* Vertical alignment. */
+  gap: 18px; /* Space between items. */
+  font-weight: 700;
+  font-size: 13px; /* Text size. */
+  padding: 14px 20px; /* Inside spacing. */
+  border-radius: 8px; /* Rounded corners. */
+  transition: transform .2s,background .2s,border-color .2s; /* Smooth hover change. */
+}
+
+/* Set the look and spacing for .button:hover. */
+.button:hover {
+  transform: translateY(-2px); /* Visual positioning. */
+}
+
+/* Set the look and spacing for .button.primary. */
+.button.primary {
+  background: var(--cyan); /* Background style. */
+  color: #100a20; /* Text color. */
+}
+
+/* Set the look and spacing for .button.primary:hover. */
+.button.primary:hover {
+  background: #cfb3ff; /* Background style. */
+}
+
+/* Set the look and spacing for .button.ghost. */
+.button.ghost {
+  border: 1px solid #66507f; /* Border style. */
+  background: #1a1534; /* Background style. */
+  color: #dde8fa; /* Text color. */
+}
+
+/* Set the look and spacing for .button.ghost:hover. */
+.button.ghost:hover {
+  border-color: var(--cyan);
+}
+
+/* Set the look and spacing for .hero-stack. */
+.hero-stack {
+  display: flex; /* Layout. */
+  gap: 8px; /* Space between items. */
+  flex-wrap: wrap;
+}
+
+/* Set the look and spacing for .hero-stack span. */
+.hero-stack span {
+  font: 600 9px var(--mono); /* Text style. */
+  letter-spacing: .02em; /* Letter spacing. */
+  color: #a6b7cd; /* Text color. */
+  border: 1px solid #443061; /* Border style. */
+  background: #1b173cb7; /* Background style. */
+  padding: 7px 9px; /* Inside spacing. */
+  border-radius: 5px; /* Rounded corners. */
+}
+
+/* Set the look and spacing for .hero-subline. */
+.hero-subline {
+  margin-top: 31px;
+  font: 500 10px var(--mono); /* Text style. */
+  letter-spacing: .15em; /* Letter spacing. */
+  color: #a197bf; /* Text color. */
+}
+
+/* Set the look and spacing for .mini-line. */
+.mini-line {
+  width: 28px; /* Element width. */
+  height: 1px; /* Element height. */
+  background: var(--cyan); /* Background style. */
+  display: inline-block; /* Layout. */
+  vertical-align: middle;
+  margin-right: 9px;
+}
+
+/* Set the look and spacing for .hero-art. */
+.hero-art {
+  height: 470px; /* Element height. */
+  position: relative; /* Position on page. */
+  display: grid; /* Layout. */
+  place-items: center;
+}
+
+/* Set the look and spacing for .art-glow. */
+.art-glow {
+  position: absolute; /* Position on page. */
+  width: 500px; /* Element width. */
+  height: 440px; /* Element height. */
+  background: radial-gradient(ellipse,#492a90aa 0%,transparent 70%); /* Background style. */
+  filter: blur(8px);
+}
+
+/* Set the look and spacing for .dev-window. */
+.dev-window {
+  position: relative; /* Position on page. */
+  width: min(475px,100%); /* Element width. */
+  background: #120d2b; /* Background style. */
+  border: 1px solid #61408f; /* Border style. */
+  border-radius: 13px; /* Rounded corners. */
+  box-shadow: 0 28px 100px #0009,0 0 35px #9566f014; /* Shadow. */
+  overflow: hidden; /* Overflow behavior. */
+  transform: perspective(900px) rotateY(-3deg) rotateX(1deg); /* Visual positioning. */
+}
+
+/* Set the look and spacing for .window-bar. */
+.window-bar {
+  height: 45px; /* Element height. */
+  background: #1d1739; /* Background style. */
+  border-bottom: 1px solid #372958;
+  display: flex; /* Layout. */
+  align-items: center; /* Vertical alignment. */
+  gap: 12px; /* Space between items. */
+  padding: 0 18px; /* Inside spacing. */
+  font: 500 10px var(--mono); /* Text style. */
+  color: #a398bf; /* Text color. */
+}
+
+/* Set the look and spacing for .window-dots. */
+.window-dots {
+  display: flex; /* Layout. */
+  gap: 6px; /* Space between items. */
+}
+
+/* Set the look and spacing for .window-dots i. */
+.window-dots i {
+  width: 8px; /* Element width. */
+  height: 8px; /* Element height. */
+  border-radius: 50%; /* Rounded corners. */
+  background: #ff6e7b; /* Background style. */
+}
+
+/* Set the look and spacing for .window-dots i:nth-child(2). */
+.window-dots i:nth-child(2) {
+  background: #f8c871; /* Background style. */
+}
+
+/* Set the look and spacing for .window-dots i:nth-child(3). */
+.window-dots i:nth-child(3) {
+  background: #5bdba0; /* Background style. */
+}
+
+/* Set the look and spacing for .window-right. */
+.window-right {
+  margin-left: auto;
+  color: #465f7c; /* Text color. */
+}
+
+/* Set the look and spacing for .window-content. */
+.window-content {
+  padding: 26px 25px 28px; /* Inside spacing. */
+}
+
+/* Set the look and spacing for .window-comment. */
+.window-comment {
+  font: 11px var(--mono); /* Text style. */
+  color: #9a90b8; /* Text color. */
+}
+
+/* Set the look and spacing for .window-title. */
+.window-title {
+  font: 700 27px var(--heading); /* Text style. */
+  margin: 7px 0 13px; /* Outside spacing. */
+  letter-spacing: -.05em; /* Letter spacing. */
+}
+
+/* Set the look and spacing for .window-title span. */
+.window-title span {
+  font-size: 17px; /* Text size. */
+  color: var(--cyan); /* Text color. */
+  margin-left: 4px;
+}
+
+/* Set the look and spacing for .status. */
+.status {
+  border: 1px solid #397870; /* Border style. */
+  background: #1f3a3b72; /* Background style. */
+  border-radius: 6px; /* Rounded corners. */
+  color: #9decc7; /* Text color. */
+  font: 600 10px var(--mono); /* Text style. */
+  padding: 10px 12px; /* Inside spacing. */
+}
+
+/* Set the look and spacing for .status-date. */
+.status-date {
+  float: right;
+  color: #6dafa3; /* Text color. */
+  font: 9px var(--mono); /* Text style. */
+}
+
+/* Set the look and spacing for .window-divider. */
+.window-divider {
+  height: 1px; /* Element height. */
+  background: #352852; /* Background style. */
+  margin: 23px 0; /* Outside spacing. */
+}
+
+/* Set the look and spacing for .window-label. */
+.window-label {
+  font: 600 10px var(--mono); /* Text style. */
+  color: #a79cc7; /* Text color. */
+  letter-spacing: .1em; /* Letter spacing. */
+  margin-bottom: 8px;
+}
+
+/* Set the look and spacing for .system-row. */
+.system-row {
+  display: flex; /* Layout. */
+  align-items: center; /* Vertical alignment. */
+  gap: 12px; /* Space between items. */
+  padding: 11px 0; /* Inside spacing. */
+  border-bottom: 1px solid #2a2148;
+  font: 12px var(--sans); /* Text style. */
+}
+
+/* Set the look and spacing for .system-row>span. */
+.system-row>span {
+  display: flex; /* Layout. */
+  align-items: center; /* Vertical alignment. */
+  gap: 9px; /* Space between items. */
+  min-width: 0;
+  color: #aab9cd; /* Text color. */
+  flex: 1;
+}
+
+/* Set the look and spacing for .system-row strong. */
+.system-row strong {
+  font-size: 11px; /* Text size. */
+  font-weight: 600;
+  color: #dce9f9; /* Text color. */
+}
+
+/* Set the look and spacing for .system-row i. */
+.system-row i {
+  font-style: normal;
+  color: var(--green); /* Text color. */
+}
+
+/* Set the look and spacing for .tiny-icon. */
+.tiny-icon {
+  display: grid; /* Layout. */
+  place-items: center;
+  width: 23px; /* Element width. */
+  height: 23px; /* Element height. */
+  border-radius: 5px; /* Rounded corners. */
+  font-size: 13px; /* Text size. */
+}
+
+/* Set the look and spacing for .tiny-icon.cyan. */
+.tiny-icon.cyan {
+  background: #32214f; /* Background style. */
+  color: var(--cyan); /* Text color. */
+}
+
+/* Set the look and spacing for .tiny-icon.purple. */
+.tiny-icon.purple {
+  background: #38265b; /* Background style. */
+  color: var(--purple); /* Text color. */
+}
+
+/* Set the look and spacing for .tiny-icon.blue. */
+.tiny-icon.blue {
+  background: #322452; /* Background style. */
+  color: var(--blue); /* Text color. */
+}
+
+/* Set the look and spacing for .tiny-icon.green. */
+.tiny-icon.green {
+  background: #253e41; /* Background style. */
+  color: var(--green); /* Text color. */
+}
+
+/* Set the look and spacing for .window-command. */
+.window-command {
+  font: 12px var(--mono); /* Text style. */
+  color: #a9b9ce; /* Text color. */
+}
+
+/* Set the look and spacing for .window-command>span:first-child. */
+.window-command>span:first-child {
+  color: var(--cyan); /* Text color. */
+  margin-right: 10px;
+}
+
+/* Set the look and spacing for .window-cursor. */
+.window-cursor {
+  color: var(--cyan); /* Text color. */
+  margin-left: 4px;
+}
+
+/* Set the look and spacing for .window-success. */
+.window-success {
+  font: 11px var(--mono); /* Text style. */
+  color: #9decc7; /* Text color. */
+  margin-top: 11px;
+}
+
+/* Set the look and spacing for .floating-card. */
+.floating-card {
+  position: absolute; /* Position on page. */
+  bottom: 2px;
+  left: -35px;
+  border: 1px solid #415273; /* Border style. */
+  background: #241942ea; /* Background style. */
+  backdrop-filter: blur(8px);
+  border-radius: 11px; /* Rounded corners. */
+  padding: 15px 19px; /* Inside spacing. */
+  box-shadow: 0 14px 40px #0008; /* Shadow. */
+}
+
+/* Set the look and spacing for .floating-card>span. */
+.floating-card>span {
+  display: block; /* Layout. */
+  font: 9px var(--mono); /* Text style. */
+  color: #9eaeca; /* Text color. */
+  letter-spacing: .08em; /* Letter spacing. */
+}
+
+/* Set the look and spacing for .floating-card strong. */
+.floating-card strong {
+  font: 700 30px var(--heading); /* Text style. */
+  letter-spacing: -.04em; /* Letter spacing. */
+}
+
+/* Set the look and spacing for .floating-card strong span. */
+.floating-card strong span {
+  color: #7e91ab; /* Text color. */
+}
+
+/* Set the look and spacing for .floating-card small. */
+.floating-card small {
+  display: block; /* Layout. */
+  font: 10px var(--sans); /* Text style. */
+  color: #b5a8d1; /* Text color. */
+}
+
+/* Set the look and spacing for .metrics. */
+.metrics {
+  background: #120e2a; /* Background style. */
+  border-block: 1px solid #34284f;
+}
+
+/* Set the look and spacing for .metrics-grid. */
+.metrics-grid {
+  display: grid; /* Layout. */
+  grid-template-columns: repeat(4,1fr); /* Grid columns. */
+}
+
+/* Set the look and spacing for .metrics-grid>div. */
+.metrics-grid>div {
+  padding: 28px 18px; /* Inside spacing. */
+  text-align: center; /* Text alignment. */
+  border-right: 1px solid #40325f;
+}
+
+/* Set the look and spacing for .metrics-grid>div:last-child. */
+.metrics-grid>div:last-child {
+  border: 0; /* Border style. */
+}
+
+/* Set the look and spacing for .metrics strong. */
+.metrics strong {
+  font: 700 34px var(--heading); /* Text style. */
+  display: block; /* Layout. */
+  line-height: 1.2; /* Line spacing. */
+  letter-spacing: -.045em; /* Letter spacing. */
+}
+
+/* Set the look and spacing for .metrics span. */
+.metrics span {
+  display: block; /* Layout. */
+  font-size: 11px; /* Text size. */
+  color: #8fa2ba; /* Text color. */
+  margin-top: 7px;
+}
+
+/* Set the look and spacing for .section. */
+.section {
+  padding: 102px 0; /* Inside spacing. */
+  scroll-margin-top: 77px;
+  background: #090611; /* Background style. */
+}
+
+/* Set the look and spacing for .section.contrast. */
+.section.contrast {
+  background: #120f29; /* Background style. */
+}
+
+/* Set the look and spacing for .section-heading. */
+.section-heading {
+  max-width: 785px;
+  margin-bottom: 40px;
+}
+
+/* Set the look and spacing for .section-heading h2. */
+.section-heading h2 {
+  font: 700 clamp(30px,3.6vw,46px)/1.21 var(--heading); /* Text style. */
+  margin: 13px 0 16px; /* Outside spacing. */
+  letter-spacing: -.055em; /* Letter spacing. */
+}
+
+/* Set the look and spacing for .section-heading p:last-child. */
+.section-heading p:last-child {
+  color: #b4a7cd; /* Text color. */
+  line-height: 1.8; /* Line spacing. */
+}
+
+/* Set the look and spacing for .feature-grid. */
+.feature-grid,.guide-grid,.two-col {
+  display: grid; /* Layout. */
+  grid-template-columns: repeat(2,minmax(0,1fr)); /* Grid columns. */
+  gap: 18px; /* Space between items. */
+}
+
+/* Set the look and spacing for .feature. */
+.feature,.guide,.soft-card,.engineering-card {
+  background: #18132f; /* Background style. */
+  border: 1px solid #3c305e; /* Border style. */
+  border-radius: 12px; /* Rounded corners. */
+  padding: 29px; /* Inside spacing. */
+  transition: border-color .2s,transform .2s; /* Smooth hover change. */
+}
+
+/* Set the look and spacing for .feature:hover. */
+.feature:hover,.engineering-card:hover {
+  border-color: #376b7a;
+  transform: translateY(-3px); /* Visual positioning. */
+}
+
+/* Set the look and spacing for .feature-icon. */
+.feature-icon {
+  font-size: 23px; /* Text size. */
+  color: var(--cyan); /* Text color. */
+  background: #2a1c51; /* Background style. */
+  width: 44px; /* Element width. */
+  height: 44px; /* Element height. */
+  display: grid; /* Layout. */
+  place-items: center;
+  border-radius: 9px; /* Rounded corners. */
+}
+
+/* Set the look and spacing for .feature h3. */
+.feature h3,.guide h3,.soft-card h3,.engineering-card h3 {
+  font: 600 21px var(--heading); /* Text style. */
+  margin: 17px 0 10px; /* Outside spacing. */
+  letter-spacing: -.025em; /* Letter spacing. */
+}
+
+/* Set the look and spacing for .feature p. */
+.feature p,.guide p,.soft-card p,.engineering-card p {
+  font-size: 14px; /* Text size. */
+  color: #b5a8cc; /* Text color. */
+  line-height: 1.85; /* Line spacing. */
+  margin: 0; /* Outside spacing. */
+}
+
+/* Set the look and spacing for .architecture. */
+.architecture {
+  border: 1px solid #503872; /* Border style. */
+  background: #100d25; /* Background style. */
+  border-radius: 14px; /* Rounded corners. */
+  padding: 46px 24px; /* Inside spacing. */
+  margin-bottom: 21px;
+  background-image: radial-gradient(#3f306b 1px,transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Set the look and spacing for .architecture-row. */
+.architecture-row {
+  display: flex; /* Layout. */
+  align-items: center; /* Vertical alignment. */
+  justify-content: center; /* Content alignment. */
+  gap: 17px; /* Space between items. */
+}
+
+/* Set the look and spacing for .arch-box. */
+.arch-box {
+  min-width: 180px;
+  padding: 20px 14px; /* Inside spacing. */
+  text-align: center; /* Text alignment. */
+  border: 1px solid #6946a0; /* Border style. */
+  border-radius: 10px; /* Rounded corners. */
+  background: #201737; /* Background style. */
+}
+
+/* Set the look and spacing for .arch-box span. */
+.arch-box span {
+  display: block; /* Layout. */
+  font-size: 27px; /* Text size. */
+  color: var(--cyan); /* Text color. */
+}
+
+/* Set the look and spacing for .arch-box strong. */
+.arch-box strong {
+  display: block; /* Layout. */
+  margin: 4px 0; /* Outside spacing. */
+  color: #f4efff; /* Text color. */
+}
+
+/* Set the look and spacing for .arch-box small. */
+.arch-box small {
+  display: block; /* Layout. */
+  color: #92a6bd; /* Text color. */
+  font-size: 11px; /* Text size. */
+}
+
+/* Set the look and spacing for .arch-front. */
+.arch-front {
+  background: #261d50; /* Background style. */
+}
+
+/* Set the look and spacing for .arch-back. */
+.arch-back {
+  background: #251a4d; /* Background style. */
+}
+
+/* Set the look and spacing for .arch-arrow. */
+.arch-arrow {
+  font: 600 11px var(--mono); /* Text style. */
+  color: var(--cyan); /* Text color. */
+  white-space: nowrap;
+}
+
+/* Set the look and spacing for .architecture-bottom. */
+.architecture-bottom {
+  display: flex; /* Layout. */
+  justify-content: center; /* Content alignment. */
+  gap: 12px; /* Space between items. */
+  align-items: center; /* Vertical alignment. */
+  font: 11px var(--mono); /* Text style. */
+  color: #9fb2c9; /* Text color. */
+  margin-top: 28px;
+}
+
+/* Set the look and spacing for .architecture-bottom b. */
+.architecture-bottom b {
+  color: var(--cyan); /* Text color. */
+}
+
+/* Set the look and spacing for .soft-card ol. */
+.soft-card ol {
+  padding-left: 20px;
+  color: #baaccf; /* Text color. */
+  font-size: 14px; /* Text size. */
+  line-height: 2; /* Line spacing. */
+}
+
+/* Set the look and spacing for .guide>span. */
+.guide>span {
+  font: 600 27px var(--mono); /* Text style. */
+  color: var(--cyan); /* Text color. */
+}
+
+/* Set the look and spacing for .guide h3. */
+.guide h3 {
+  margin-top: 8px;
+}
+
+/* Set the look and spacing for .warning. */
+.warning {
+  background: #2a2238; /* Background style. */
+  border-left: 3px solid #dab1ff;
+  padding: 17px 20px; /* Inside spacing. */
+  margin-top: 22px;
+  border-radius: 3px; /* Rounded corners. */
+  color: #e4cda9; /* Text color. */
+  font-size: 13px; /* Text size. */
+}
+
+/* Set the look and spacing for .fine-print. */
+.fine-print {
+  color: #aea2c9; /* Text color. */
+  font-size: 12px; /* Text size. */
+  line-height: 1.9; /* Line spacing. */
+  margin: 14px 0 0; /* Outside spacing. */
+}
+
+/* Set the look and spacing for .engineering-card>span. */
+.engineering-card>span {
+  font: 600 10px var(--mono); /* Text style. */
+  color: var(--cyan); /* Text color. */
+  letter-spacing: .1em; /* Letter spacing. */
+}
+
+/* Set the look and spacing for .code-block. */
+.code-block {
+  background: #07050f; /* Background style. */
+  color: #c5dcf1; /* Text color. */
+  border: 1px solid #453467; /* Border style. */
+  border-radius: 11px; /* Rounded corners. */
+  overflow: hidden; /* Overflow behavior. */
+  margin-top: 24px;
+}
+
+/* Set the look and spacing for .code-bar. */
+.code-bar {
+  border-bottom: 1px solid #243650;
+  background: #1b1536; /* Background style. */
+  display: flex; /* Layout. */
+  justify-content: space-between; /* Content alignment. */
+  font: 10px var(--mono); /* Text style. */
+  letter-spacing: .09em; /* Letter spacing. */
+  padding: 15px 19px; /* Inside spacing. */
+  color: #80a0bb; /* Text color. */
+}
+
+/* Set the look and spacing for .code-block pre. */
+.code-block pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0; /* Outside spacing. */
+  padding: 22px; /* Inside spacing. */
+  font: 12px/2 var(--mono); /* Text style. */
+}
+
+/* Set the look and spacing for .result-layout. */
+.result-layout {
+  display: grid; /* Layout. */
+  grid-template-columns: 1fr 1fr; /* Grid columns. */
+  gap: 22px; /* Space between items. */
+}
+
+/* Set the look and spacing for .result-big. */
+.result-big {
+  background: linear-gradient(135deg,#251a48,#241944); /* Background style. */
+  border: 1px solid #65429a; /* Border style. */
+  border-radius: 12px; /* Rounded corners. */
+  color: white; /* Text color. */
+  padding: 37px; /* Inside spacing. */
+}
+
+/* Set the look and spacing for .result-big strong. */
+.result-big strong {
+  font: 700 71px var(--heading); /* Text style. */
+  letter-spacing: -.07em; /* Letter spacing. */
+}
+
+/* Set the look and spacing for .result-big strong span. */
+.result-big strong span {
+  color: #7b91b2; /* Text color. */
+  font-size: 40px; /* Text size. */
+}
+
+/* Set the look and spacing for .result-big p. */
+.result-big p {
+  margin-top: 0;
+  color: #bdcde0; /* Text color. */
+}
+
+/* Set the look and spacing for .result-progress. */
+.result-progress {
+  background: #4c3b73; /* Background style. */
+  height: 8px; /* Element height. */
+  border-radius: 99px; /* Rounded corners. */
+  overflow: hidden; /* Overflow behavior. */
+  margin: 36px 0 12px; /* Outside spacing. */
+}
+
+/* Set the look and spacing for .result-progress div. */
+.result-progress div {
+  width: 97.826%; /* Element width. */
+  height: 100%; /* Element height. */
+  background: linear-gradient(90deg,var(--cyan),var(--purple)); /* Background style. */
+}
+
+/* Set the look and spacing for .result-big small. */
+.result-big small {
+  color: #94a8c3; /* Text color. */
+}
+
+/* Set the look and spacing for .result-items. */
+.result-items {
+  display: flex; /* Layout. */
+  flex-direction: column; /* Stacking direction. */
+  gap: 12px; /* Space between items. */
+}
+
+/* Set the look and spacing for .result-items>div. */
+.result-items>div {
+  background: #1a1638; /* Background style. */
+  padding: 16px 20px; /* Inside spacing. */
+  border: 1px solid #443060; /* Border style. */
+  border-radius: 9px; /* Rounded corners. */
+}
+
+/* Set the look and spacing for .result-items b. */
+.result-items b {
+  display: block; /* Layout. */
+  color: #ecf4ff; /* Text color. */
+  font-size: 14px; /* Text size. */
+}
+
+/* Set the look and spacing for .result-items span. */
+.result-items span {
+  display: block; /* Layout. */
+  color: #b9acd1; /* Text color. */
+  font-size: 12px; /* Text size. */
+  margin-top: 5px;
+}
+
+/* Set the look and spacing for .demo-panel. */
+.demo-panel {
+  background: #20163f; /* Background style. */
+  padding: 33px; /* Inside spacing. */
+  border-radius: 12px; /* Rounded corners. */
+  display: flex; /* Layout. */
+  gap: 26px; /* Space between items. */
+  align-items: center; /* Vertical alignment. */
+  border: 1px solid #32506a; /* Border style. */
+}
+
+/* Set the look and spacing for .demo-icon. */
+.demo-icon {
+  border-radius: 12px; /* Rounded corners. */
+  background: #34205d; /* Background style. */
+  color: var(--cyan); /* Text color. */
+  width: 78px; /* Element width. */
+  height: 78px; /* Element height. */
+  display: grid; /* Layout. */
+  place-items: center;
+  flex: 0 0 auto;
+  font-size: 30px; /* Text size. */
+}
+
+/* Set the look and spacing for .demo-panel h3. */
+.demo-panel h3 {
+  font: 600 26px var(--heading); /* Text style. */
+  margin: 0 0 7px; /* Outside spacing. */
+}
+
+/* Set the look and spacing for .demo-panel p. */
+.demo-panel p {
+  font-size: 14px; /* Text size. */
+  color: #c0b4d8; /* Text color. */
+  max-width: 650px;
+}
+
+/* Set the look and spacing for .coming. */
+.coming {
+  font: 600 10px var(--mono); /* Text style. */
+  color: var(--cyan); /* Text color. */
+  letter-spacing: .12em; /* Letter spacing. */
+}
+
+/* Set the look and spacing for .links-row. */
+.links-row {
+  margin-top: 28px;
+  display: flex; /* Layout. */
+  gap: 11px; /* Space between items. */
+  flex-wrap: wrap;
+}
+
+/* Set the look and spacing for footer. */
+footer {
+  background: #07050f; /* Background style. */
+  color: #cdd9ec; /* Text color. */
+  padding: 38px 0; /* Inside spacing. */
+  border-top: 1px solid #2a374c;
+}
+
+/* Set the look and spacing for .footer-inner. */
+.footer-inner {
+  display: flex; /* Layout. */
+  justify-content: space-between; /* Content alignment. */
+  gap: 22px; /* Space between items. */
+}
+
+/* Set the look and spacing for .footer-inner strong. */
+.footer-inner strong {
+  letter-spacing: .07em; /* Letter spacing. */
+  font: 700 14px var(--mono); /* Text style. */
+}
+
+/* Set the look and spacing for .footer-inner p. */
+.footer-inner p {
+  color: #7c8ea8; /* Text color. */
+  font-size: 12px; /* Text size. */
+}
+
+/* Set the look and spacing for .footer-inner a. */
+.footer-inner a {
+  color: var(--cyan); /* Text color. */
+  font-size: 12px; /* Text size. */
+}
+
+/* Adjust the layout for smaller screens or user preferences. */
+@media (max-width:1050px) {
+  /* Set the look and spacing for nav. */
+  nav {
+    gap: 13px; /* Space between items. */
+  }
+
+  /* Set the look and spacing for nav a. */
+  nav a {
+    font-size: 11px; /* Text size. */
+  }
+
+  /* Set the look and spacing for .hero-grid. */
+  .hero-grid {
+    gap: 22px; /* Space between items. */
+  }
+
+  /* Set the look and spacing for .architecture-row. */
+  .architecture-row {
+    gap: 8px; /* Space between items. */
+  }
+
+  /* Set the look and spacing for .arch-box. */
+  .arch-box {
+    min-width: 145px;
+  }
+
+  /* Set the look and spacing for .arch-arrow. */
+  .arch-arrow {
+    font-size: 10px; /* Text size. */
+  }
+
+  /* Set the look and spacing for .floating-card. */
+  .floating-card {
+    left: 0;
+  }
+
+}
+/* Adjust the layout for smaller screens or user preferences. */
+@media (max-width:760px) {
+  /* Set the look and spacing for .container. */
+  .container {
+    width: min(100% - 34px,1160px); /* Element width. */
+  }
+
+  /* Set the look and spacing for .header-inner. */
+  .header-inner {
+    min-height: 69px;
+  }
+
+  /* Set the look and spacing for .menu-button. */
+  .menu-button {
+    display: block; /* Layout. */
+  }
+
+  /* Set the look and spacing for nav. */
+  nav {
+    display: none; /* Layout. */
+    position: absolute; /* Position on page. */
+    top: 69px;
+    left: 0;
+    right: 0;
+    background: #120f29; /* Background style. */
+    flex-direction: column; /* Stacking direction. */
+    align-items: stretch; /* Vertical alignment. */
+    padding: 20px 25px; /* Inside spacing. */
+    box-shadow: 0 15px 25px #0009; /* Shadow. */
+  }
+
+  /* Set the look and spacing for nav.open. */
+  nav.open {
+    display: flex; /* Layout. */
+  }
+
+  /* Set the look and spacing for nav a. */
+  nav a {
+    font-size: 14px; /* Text size. */
+  }
+
+  /* Set the look and spacing for .hero. */
+  .hero {
+    padding: 64px 0 42px; /* Inside spacing. */
+  }
+
+  /* Set the look and spacing for .hero-grid. */
+  .hero-grid {
+    grid-template-columns: 1fr; /* Grid columns. */
+  }
+
+  /* Set the look and spacing for .hero-art. */
+  .hero-art {
+    height: 450px; /* Element height. */
+  }
+
+  /* Set the look and spacing for .floating-card. */
+  .floating-card {
+    bottom: -4px;
+    left: 0;
+  }
+
+  /* Set the look and spacing for .metrics-grid. */
+  .metrics-grid {
+    grid-template-columns: repeat(2,1fr); /* Grid columns. */
+  }
+
+  /* Set the look and spacing for .metrics-grid>div. */
+  .metrics-grid>div {
+    border-bottom: 1px solid #40325f;
+  }
+
+  /* Set the look and spacing for .section. */
+  .section {
+    padding: 65px 0; /* Inside spacing. */
+  }
+
+  /* Set the look and spacing for .feature-grid. */
+  .feature-grid,.guide-grid,.two-col,.result-layout {
+    grid-template-columns: 1fr; /* Grid columns. */
+  }
+
+  /* Set the look and spacing for .architecture-row. */
+  .architecture-row {
+    flex-direction: column; /* Stacking direction. */
+  }
+
+  /* Set the look and spacing for .arch-box. */
+  .arch-box {
+    width: 100%; /* Element width. */
+    max-width: 260px;
+  }
+
+  /* Set the look and spacing for .arch-arrow. */
+  .arch-arrow {
+    transform: rotate(90deg); /* Visual positioning. */
+    margin: 5px; /* Outside spacing. */
+  }
+
+  /* Set the look and spacing for .architecture-bottom. */
+  .architecture-bottom {
+    flex-wrap: wrap;
+    text-align: center; /* Text alignment. */
+  }
+
+  /* Set the look and spacing for .demo-panel. */
+  .demo-panel {
+    align-items: flex-start; /* Vertical alignment. */
+  }
+
+  /* Set the look and spacing for .footer-inner. */
+  .footer-inner {
+    flex-direction: column; /* Stacking direction. */
+  }
+
+}
+/* Adjust the layout for smaller screens or user preferences. */
+@media (max-width:430px) {
+  /* Set the look and spacing for .hero h1. */
+  .hero h1 {
+    font-size: 45px; /* Text size. */
+  }
+
+  /* Set the look and spacing for .hero-art. */
+  .hero-art {
+    height: 410px; /* Element height. */
+  }
+
+  /* Set the look and spacing for .dev-window. */
+  .dev-window {
+    transform: none; /* Visual positioning. */
+  }
+
+  /* Set the look and spacing for .window-content. */
+  .window-content {
+    padding: 19px 15px; /* Inside spacing. */
+  }
+
+  /* Set the look and spacing for .window-bar. */
+  .window-bar {
+    padding: 0 10px; /* Inside spacing. */
+  }
+
+  /* Set the look and spacing for .system-row strong. */
+  .system-row strong {
+    font-size: 10px; /* Text size. */
+  }
+
+  /* Set the look and spacing for .floating-card. */
+  .floating-card {
+    bottom: -8px;
+  }
+
+  /* Set the look and spacing for .demo-panel. */
+  .demo-panel {
+    flex-direction: column; /* Stacking direction. */
+  }
+
+  /* Set the look and spacing for .hero-stack span. */
+  .hero-stack span {
+    font-size: 8px; /* Text size. */
+  }
+
+}
+/* Adjust the layout for smaller screens or user preferences. */
+@media (prefers-reduced-motion:reduce) {
+  /* Set the look and spacing for html. */
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Set the look and spacing for .button. */
+  .button,.feature,.engineering-card {
+    transition: none; /* Smooth hover change. */
+  }
+
+}

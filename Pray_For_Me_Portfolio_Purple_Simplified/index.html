@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+ <!-- Browser settings and stylesheet. -->
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Pray For Me &mdash; Senior capstone software engineering portfolio: architecture, user guides, implementation, testing and outcomes." name="description"/>
+  <meta content="#080612" name="theme-color"/>
+  <title>
+   Pray For Me | Senior Capstone Portfolio
+  </title>
+  <link href="styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <!-- Site logo and navigation. -->
+  <header class="site-header">
+   <div class="container header-inner">
+    <a aria-label="Pray For Me portfolio home" class="brand" href="#home">
+     <span class="brand-icon">
+      &lt;/&gt;
+     </span>
+     <span>
+      prayforme
+      <span class="brand-accent">
+       .dev
+      </span>
+      <small>
+       SOFTWARE ENGINEERING CASE STUDY
+      </small>
+     </span>
+    </a>
+    <button aria-controls="siteNav" aria-expanded="false" aria-label="Open navigation" class="menu-button" id="menuButton">
+     ☰
+    </button>
+    <!-- Links to each portfolio section. -->
+    <nav aria-label="Main navigation" id="siteNav">
+     <a href="#overview">
+      Overview
+     </a>
+     <a href="#architecture">
+      Architecture
+     </a>
+     <a href="#user-guide">
+      User Guide
+     </a>
+     <a href="#admin-guide">
+      Admin Guide
+     </a>
+     <a href="#engineering">
+      Engineering
+     </a>
+     <a href="#results">
+      Results
+     </a>
+     <a class="nav-cta" href="#demonstration">
+      Demo &nearrow;
+     </a>
+    </nav>
+   </div>
+  </header>
+  <!-- Main portfolio sections. -->
+  <main id="main">
+   <!-- One section of the portfolio. -->
+   <section class="hero" id="home">
+    <div class="hero-grid-overlay">
+    </div>
+    <div class="container hero-grid">
+     <div class="hero-copy">
+      <div class="eyebrow">
+       <span class="live-dot">
+       </span>
+       SOFTWARE ENGINEERING CAPSTONE
+       <span class="edition">
+        / 2026
+       </span>
+      </div>
+      <h1>
+       Engineering a
+       <br/>
+       <span>
+        community
+       </span>
+       <br/>
+       of support
+       <span class="hero-period">
+        .
+       </span>
+      </h1>
+      <p class="lead">
+       From system architecture to production deployment &mdash; a full-stack case study of
+       <strong>
+        Pray For Me
+       </strong>
+       , a web platform built to connect people through prayer.
+      </p>
+      <div class="hero-actions">
+       <a class="button primary" href="https://www.prayformeapp.org" rel="noopener noreferrer" target="_blank">
+        Launch live application
+        <span>
+         &nearrow;
+        </span>
+       </a>
+       <a class="button ghost" href="#engineering">
+        Explore the build
+        <span>
+         &darr;
+        </span>
+       </a>
+      </div>
+      <div class="hero-stack">
+       <span>
+        REACT
+       </span>
+       <span>
+        JAVASCRIPT
+       </span>
+       <span>
+        SUPABASE
+       </span>
+       <span>
+        POSTGRESQL
+       </span>
+       <span>
+        AZURE
+       </span>
+      </div>
+      <p class="hero-subline">
+       <span class="mini-line">
+       </span>
+       DESIGN &rarr; BUILD &rarr; TEST &rarr; DEPLOY
+      </p>
+     </div>
+     <div aria-label="Illustrative engineering dashboard, not a screenshot of the deployed app" class="hero-art">
+      <div class="art-glow">
+      </div>
+      <div class="dev-window">
+       <div class="window-bar">
+        <div class="window-dots">
+         <i>
+         </i>
+         <i>
+         </i>
+         <i>
+         </i>
+        </div>
+        <span>
+         prayforme / project-overview
+        </span>
+        <span class="window-right">
+         ⌘
+        </span>
+       </div>
+       <div class="window-content">
+        <div class="window-comment">
+         // deployment status
+        </div>
+        <div class="window-title">
+         Pray For Me
+         <span>
+          &nearrow;
+         </span>
+        </div>
+        <div class="status">
+         <span class="live-dot">
+         </span>
+         PRODUCTION DEPLOYED
+         <span class="status-date">
+          2026 RELEASE
+         </span>
+        </div>
+        <div class="window-divider">
+        </div>
+        <div class="window-label">
+         SYSTEM COMPONENTS
+        </div>
+        <div class="system-row">
+         <span>
+          <b class="tiny-icon cyan">
+           ◈
+          </b>
+          Frontend
+         </span>
+         <strong>
+          React + JavaScript
+         </strong>
+         <i>
+          &checkmark;
+         </i>
+        </div>
+        <div class="system-row">
+         <span>
+          <b class="tiny-icon purple">
+           ▧
+          </b>
+          Backend &amp; Auth
+         </span>
+         <strong>
+          Supabase
+         </strong>
+         <i>
+          &checkmark;
+         </i>
+        </div>
+        <div class="system-row">
+         <span>
+          <b class="tiny-icon blue">
+           ☷
+          </b>
+          Data storage
+         </span>
+         <strong>
+          PostgreSQL
+         </strong>
+         <i>
+          &checkmark;
+         </i>
+        </div>
+        <div class="system-row">
+         <span>
+          <b class="tiny-icon green">
+           ◇
+          </b>
+          Deployment
+         </span>
+         <strong>
+          Azure Static Web Apps
+         </strong>
+         <i>
+          &checkmark;
+         </i>
+        </div>
+        <div class="window-divider">
+        </div>
+        <div class="window-command">
+         <span>
+          $
+         </span>
+         npm run build
+         <span class="window-cursor">
+          ▌
+         </span>
+        </div>
+        <div class="window-success">
+         &checkmark; Build completed &middot; Production ready
+        </div>
+       </div>
+      </div>
+      <div class="floating-card">
+       <span>
+        TEST COVERAGE RECORD
+       </span>
+       <strong>
+        45
+        <span>
+         /46
+        </span>
+       </strong>
+       <small>
+        documented cases passing
+       </small>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- One section of the portfolio. -->
+   <section class="metrics">
+    <div class="container metrics-grid">
+     <div>
+      <strong>
+       4
+      </strong>
+      <span>
+       Agile sprints
+      </span>
+     </div>
+     <div>
+      <strong>
+       31 / 32
+      </strong>
+      <span>
+       Stories completed
+      </span>
+     </div>
+     <div>
+      <strong>
+       46
+      </strong>
+      <span>
+       Documented test cases
+      </span>
+     </div>
+     <div>
+      <strong>
+       45
+      </strong>
+      <span>
+       Passing test cases
+      </span>
+     </div>
+    </div>
+   </section>
+   <!-- One section of the portfolio. -->
+   <section class="section" id="overview">
+    <div class="container">
+     <div class="section-heading">
+      <p class="kicker">
+       01 / PROJECT OVERVIEW
+      </p>
+      <h2>
+       From an idea to a production-ready platform.
+      </h2>
+      <p>
+       Many people need encouragement but find it difficult to ask for prayer. This project explores how a thoughtfully designed web application can make that connection easier.
+      </p>
+     </div>
+     <div class="feature-grid">
+      <!-- One information card. -->
+      <article class="feature">
+       <span class="feature-icon">
+        ✎
+       </span>
+       <h3>
+        Share a prayer request
+       </h3>
+       <p>
+        Create requests with a title, category, details, visibility choice, and optional scripture. Anonymous posting is supported.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="feature">
+       <span class="feature-icon">
+        ♡
+       </span>
+       <h3>
+        Encourage others
+       </h3>
+       <p>
+        Use &ldquo;I Prayed,&rdquo; leave comments, and save requests for later. The application tracks prayer interactions.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="feature">
+       <span class="feature-icon">
+        ◉
+       </span>
+       <h3>
+        Manage your journey
+       </h3>
+       <p>
+        Review your requests, mark requests as answered, manage your profile, and access archived requests.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="feature">
+       <span class="feature-icon">
+        ♧
+       </span>
+       <h3>
+        Stay connected
+       </h3>
+       <p>
+        In-app notifications surface new prayers and comments. Browser push and email alerts are planned for a future release.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <!-- One section of the portfolio. -->
+   <section class="section contrast" id="architecture">
+    <div class="container">
+     <div class="section-heading">
+      <p class="kicker">
+       02 / SYSTEM ARCHITECTURE
+      </p>
+      <h2>
+       System architecture, by design.
+      </h2>
+      <p>
+       The frontend runs as a static React web application. Supabase handles account authentication, database access, and authorization through PostgreSQL policies.
+      </p>
+     </div>
+     <div aria-label="Architecture: users access React frontend hosted in Azure Static Web Apps. React communicates over HTTPS with Supabase Authentication, REST API and PostgreSQL database. GitHub Actions deploys source changes to Azure." class="architecture" role="img">
+      <div class="architecture-row">
+       <div class="arch-box arch-user">
+        <span>
+         ◌
+        </span>
+        <strong>
+         Browser
+        </strong>
+        <small>
+         Desktop / mobile
+        </small>
+       </div>
+       <div class="arch-arrow">
+        HTTPS &rarr;
+       </div>
+       <div class="arch-box arch-front">
+        <span>
+         ◇
+        </span>
+        <strong>
+         React web app
+        </strong>
+        <small>
+         Azure Static Web Apps
+        </small>
+       </div>
+       <div class="arch-arrow">
+        API &rarr;
+       </div>
+       <div class="arch-box arch-back">
+        <span>
+         ▤
+        </span>
+        <strong>
+         Supabase
+        </strong>
+        <small>
+         Auth &middot; REST &middot; PostgreSQL
+        </small>
+       </div>
+      </div>
+      <div class="architecture-bottom">
+       <span>
+        Source repository
+       </span>
+       <b>
+        &rarr; GitHub Actions CI/CD &rarr;
+       </b>
+       <span>
+        Azure deployment
+       </span>
+      </div>
+     </div>
+     <div class="two-col">
+      <!-- One information card. -->
+      <article class="soft-card">
+       <h3>
+        Key design decisions
+       </h3>
+       <p>
+        React keeps the interface organized into reusable components. Supabase Authentication provides account sessions. PostgreSQL and row-level security help restrict access to protected records.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="soft-card">
+       <h3>
+        Architecture artifacts
+       </h3>
+       <p>
+        Supporting capstone diagrams include the entity-relationship diagram, use-case diagram, request-submission sequence diagram, registration flowchart, sitemap, and physical solution diagram.
+       </p>
+       <p class="note">
+        Project diagrams will be included here as approved assets before final submission.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <!-- One section of the portfolio. -->
+   <section class="section" id="user-guide">
+    <div class="container">
+     <div class="section-heading">
+      <p class="kicker">
+       03 / USER GUIDE
+      </p>
+      <h2>
+       Product walkthrough.
+      </h2>
+      <p>
+       A walkthrough of the key actions available to people using the application.
+      </p>
+     </div>
+     <div class="guide-grid">
+      <!-- One information card. -->
+      <article class="guide">
+       <span>
+        01
+       </span>
+       <h3>
+        Create an account
+       </h3>
+       <p>
+        1. Open the application. 2. Choose Register. 3. Enter the requested information. 4. Confirm your email if prompted, then sign in.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="guide">
+       <span>
+        02
+       </span>
+       <h3>
+        Submit a prayer request
+       </h3>
+       <p>
+        1. Sign in. 2. Open Add Prayer Request. 3. Enter a title, category and details. 4. Choose visibility and submit.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="guide">
+       <span>
+        03
+       </span>
+       <h3>
+        Pray and comment
+       </h3>
+       <p>
+        1. Open a prayer request. 2. Select &ldquo;I Prayed&rdquo; to show support. 3. Add a comment if you want to encourage the author.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="guide">
+       <span>
+        04
+       </span>
+       <h3>
+        Save or find requests
+       </h3>
+       <p>
+        1. Open Requests. 2. Search or choose a category. 3. Save requests you want to revisit. 4. Open Saved Requests from your profile.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="guide">
+       <span>
+        05
+       </span>
+       <h3>
+        Manage your requests
+       </h3>
+       <p>
+        1. Open your own request. 2. Edit its details or mark it as answered. 3. Save the changes and confirm the updated status.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="guide">
+       <span>
+        06
+       </span>
+       <h3>
+        Manage archived requests
+       </h3>
+       <p>
+        1. Open Profile. 2. Select Archived Requests. 3. Review past requests. 4. Use Delete Request and confirm if you want to remove one.
+       </p>
+      </article>
+     </div>
+     <div class="warning">
+      <b>
+       Current limitation:
+      </b>
+      A user-facing logout control remains pending in the documented release. Password recovery has been tested, but its user experience may be improved.
+     </div>
+    </div>
+   </section>
+   <!-- One section of the portfolio. -->
+   <section class="section contrast" id="admin-guide">
+    <div class="container">
+     <div class="section-heading">
+      <p class="kicker">
+       04 / ADMINISTRATOR GUIDE
+      </p>
+      <h2>
+       Administration &amp; access control.
+      </h2>
+      <p>
+       Administrator functions are restricted to authorized accounts. Ordinary users do not receive administrator privileges.
+      </p>
+     </div>
+     <div class="two-col">
+      <!-- One information card. -->
+      <article class="soft-card">
+       <h3>
+        Administrator workflow
+       </h3>
+       <ol>
+        <li>
+         Sign in with an account assigned the administrator role.
+        </li>
+        <li>
+         Open the available administration dashboard.
+        </li>
+        <li>
+         Review content that requires attention.
+        </li>
+        <li>
+         Use the provided moderation controls for supported actions.
+        </li>
+        <li>
+         Verify that the change is reflected in the application.
+        </li>
+       </ol>
+      </article>
+      <!-- One information card. -->
+      <article class="soft-card">
+       <h3>
+        Security and operating guidance
+       </h3>
+       <ol>
+        <li>
+         Use an authorized administrator account only.
+        </li>
+        <li>
+         Avoid displaying private prayer details outside approved access.
+        </li>
+        <li>
+         Check the content and intended action before moderating.
+        </li>
+        <li>
+         Do not share account credentials or secret API keys.
+        </li>
+        <li>
+         Escalate unexpected permissions or access errors for review.
+        </li>
+       </ol>
+      </article>
+     </div>
+     <p class="fine-print">
+      The security testing confirmed that regular users were denied privileged administrator database actions. This is a summary of supported administration behavior, not a claim that every possible administrative action has been audited.
+     </p>
+    </div>
+   </section>
+   <!-- One section of the portfolio. -->
+   <section class="section" id="engineering">
+    <div class="container">
+     <div class="section-heading">
+      <p class="kicker">
+       05 / ENGINEERING &amp; IMPLEMENTATION
+      </p>
+      <h2>
+       A closer look at the engineering.
+      </h2>
+      <p>
+       The project combines React UI components, Supabase-backed persistence, authentication, and production deployment.
+      </p>
+     </div>
+     <div class="two-col">
+      <!-- One information card. -->
+      <article class="engineering-card">
+       <span>
+        01 / FRONTEND
+       </span>
+       <h3>
+        React + JavaScript
+       </h3>
+       <p>
+        Component-driven pages for registration, prayer requests, request details, profiles, and community interactions.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="engineering-card">
+       <span>
+        02 / DATA &amp; ACCESS
+       </span>
+       <h3>
+        Supabase + PostgreSQL
+       </h3>
+       <p>
+        Relational storage for users, requests, comments, reactions, saved items and notifications, with access controls for protected data.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="engineering-card">
+       <span>
+        03 / DEPLOYMENT
+       </span>
+       <h3>
+        Azure + GitHub Actions
+       </h3>
+       <p>
+        Automated deployment to Azure Static Web Apps, with a custom domain managed through Cloudflare.
+       </p>
+      </article>
+      <!-- One information card. -->
+      <article class="engineering-card">
+       <span>
+        04 / CHALLENGES
+       </span>
+       <h3>
+        Archiving and permissions
+       </h3>
+       <p>
+        Added permanent deletion of archived requests and verified that non-owners cannot modify protected requests.
+       </p>
+      </article>
+     </div>
+     <div class="code-block">
+      <div class="code-bar">
+       <span>
+        IMPLEMENTATION WALKTHROUGH
+       </span>
+       <span>
+        TECHNICAL FLOW
+       </span>
+      </div>
+      <pre><code>1. React form validates required prayer request fields.
+2. The signed-in session is checked with Supabase Auth.
+3. The request is submitted through the Supabase API.
+4. PostgreSQL stores the record under access-control rules.
+5. React confirms success and opens the request details.</code></pre>
+     </div>
+     <p class="fine-print">
+      This sequence describes the verified design; it is not presented as copied application source. For the final rubric, add 2&ndash;3 brief real code excerpts from the repository with a plain-language explanation of each.
+     </p>
+    </div>
+   </section>
+   <!-- One section of the portfolio. -->
+   <section class="section contrast" id="results">
+    <div class="container">
+     <div class="section-heading">
+      <p class="kicker">
+       06 / TESTING &amp; PROJECT RESULTS
+      </p>
+      <h2>
+       Built. Tested. Shipped.
+      </h2>
+      <p>
+       Functional, integration, database security, browser compatibility and accessibility checks were documented as part of the capstone.
+      </p>
+     </div>
+     <div class="result-layout">
+      <div class="result-big">
+       <strong>
+        45
+        <span>
+         / 46
+        </span>
+       </strong>
+       <p>
+        Documented test cases passing
+       </p>
+       <div class="result-progress">
+        <div>
+        </div>
+       </div>
+       <small>
+        One pending logout test; no claim of complete feature coverage.
+       </small>
+      </div>
+      <div class="result-items">
+       <div>
+        <b>
+         Cross-browser
+        </b>
+        <span>
+         Chrome &middot; Edge &middot; Firefox &middot; Safari &mdash; passed in manual testing
+        </span>
+       </div>
+       <div>
+        <b>
+         Accessibility
+        </b>
+        <span>
+         Chrome Lighthouse &mdash; 95/100 reported score
+        </span>
+       </div>
+       <div>
+        <b>
+         Delivery
+        </b>
+        <span>
+         31 of 32 user stories completed (96.9%)
+        </span>
+       </div>
+       <div>
+        <b>
+         Development effort
+        </b>
+        <span>
+         197 estimated hours &middot; 226 recorded actual hours
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="warning">
+      <b>
+       Remaining scope:
+      </b>
+      Browser push/email notifications were deferred, and user logout was pending in the final test register. These limitations are disclosed rather than represented as complete.
+     </div>
+    </div>
+   </section>
+   <!-- One section of the portfolio. -->
+   <section class="section" id="demonstration">
+    <div class="container">
+     <div class="section-heading">
+      <p class="kicker">
+       07 / DEMONSTRATION &amp; PROJECT LINKS
+      </p>
+      <h2>
+       Explore the final product.
+      </h2>
+      <p>
+       Explore the deployed application and learn how it was designed, built and tested during the CST-451 and CST-452 capstone sequence.
+      </p>
+     </div>
+     <div class="demo-panel">
+      <div class="demo-icon">
+       ▶
+      </div>
+      <div>
+       <h3>
+        Final project screencast
+       </h3>
+       <p>
+        The 5&ndash;10 minute narrated walkthrough will be linked here once recorded and hosted. It will cover the interface, implementation approach, technical challenge, solutions and worldview reflection.
+       </p>
+       <span class="coming">
+        VIDEO LINK TO BE ADDED
+       </span>
+      </div>
+     </div>
+     <div class="links-row">
+      <a class="button primary" href="https://www.prayformeapp.org" rel="noopener noreferrer" target="_blank">
+       Open deployed application &nearrow;
+      </a>
+      <a class="button ghost" href="#overview">
+       Back to overview &uarr;
+      </a>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- Footer with the live app link. -->
+  <footer>
+   <div class="container footer-inner">
+    <div>
+     <strong>
+      &lt;/&gt; PRAY FOR ME
+     </strong>
+     <p>
+      Senior Capstone Project &middot; CST-451 / CST-452 &middot; 2026
+     </p>
+    </div>
+    <div>
+     <p>
+      Built with purpose. Documented with care.
+     </p>
+     <a href="https://www.prayformeapp.org" rel="noopener noreferrer" target="_blank">
+      Live application &nearrow;
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Mobile menu functionality. -->
+  <script src="script.js">
+  </script>
+ </body>
+</html>
