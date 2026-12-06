@@ -22,6 +22,67 @@
 .portfolio-subheading{margin-top:38px;margin-bottom:12px;color:#f3efff}
 .portfolio-disclaimer{font-size:.9rem;color:#b9b0d3;line-height:1.6;margin:12px 0 18px}
 @media(max-width:760px){.portfolio-gallery{grid-template-columns:1fr}.portfolio-gallery .portfolio-wide{grid-column:auto}.portfolio-gallery img{height:auto;max-height:320px}}
+
+/* Images lift slightly when hovered over. */
+.portfolio-gallery .portfolio-tile {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.portfolio-gallery .portfolio-tile:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 32px rgba(147, 82, 255, .25);
+}
+.portfolio-gallery img { cursor: zoom-in; }
+.portfolio-gallery img:focus-visible {
+  outline: 3px solid #bf9bff;
+  outline-offset: 4px;
+}
+/* A large viewer for screenshots and diagrams. */
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 60px 20px 35px;
+  border: 0;
+  background: rgba(5, 3, 16, .96);
+  color: white;
+  z-index: 9999;
+}
+.image-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.image-viewer::backdrop { background: rgba(0, 0, 0, .75); }
+.image-viewer img {
+  max-width: min(96vw, 1500px);
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.image-viewer p { text-align: center; color: #e1d5f5; margin: 0; }
+.image-viewer button {
+  position: absolute;
+  top: 14px;
+  right: 22px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #9f84cf;
+  border-radius: 50%;
+  background: #352452;
+  color: white;
+  cursor: pointer;
+  font-size: 28px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-gallery .portfolio-tile { transition: none; }
+  .portfolio-gallery .portfolio-tile:hover { transform: none; }
+}
   </style>
  </head>
  <body>
@@ -936,6 +997,55 @@
   </footer>
   <!-- Mobile menu functionality. -->
   <script src="script.js">
+  </script>
+
+  <!-- Click any portfolio image to enlarge it. -->
+  <script>
+   // Create one viewer for all screenshots and diagrams.
+   const viewer = document.createElement('dialog');
+   viewer.className = 'image-viewer';
+
+   const bigImage = document.createElement('img');
+   const caption = document.createElement('p');
+   const closeButton = document.createElement('button');
+   closeButton.textContent = '×';
+   closeButton.setAttribute('aria-label', 'Close enlarged image');
+   viewer.append(closeButton, bigImage, caption);
+   document.body.append(viewer);
+
+   // Remember the image so keyboard focus returns on close.
+   let lastImage = null;
+
+   function openImage(image) {
+    lastImage = image;
+    bigImage.src = image.src;
+    bigImage.alt = image.alt;
+    caption.textContent = image.closest('figure')?.querySelector('figcaption')?.textContent.trim() || image.alt;
+    viewer.showModal();
+    closeButton.focus();
+   }
+
+   closeButton.addEventListener('click', () => viewer.close());
+   viewer.addEventListener('close', () => lastImage?.focus());
+
+   // Clicking the dark area closes the viewer.
+   viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+   });
+
+   // Make each image clickable and keyboard accessible.
+   document.querySelectorAll('.portfolio-gallery img').forEach(image => {
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    image.setAttribute('aria-label', 'Enlarge: ' + image.alt);
+    image.addEventListener('click', () => openImage(image));
+    image.addEventListener('keydown', event => {
+     if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openImage(image);
+     }
+    });
+   });
   </script>
  </body>
 </html>
