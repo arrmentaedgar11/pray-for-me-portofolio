@@ -931,7 +931,7 @@ WITH CHECK (
   AND status IN (&#x27;active&#x27;, &#x27;answered&#x27;)
   AND archive_at &gt; NOW()
 );</code></pre>
-       <p class="source-explanation">This policy checks that the signed-in user owns the request, the status is active or answered, and the archive date has not passed. The SQL is reformatted from the policy editor for readability; other applicable policies must also be considered.</p>
+       <p class="source-explanation">This policy checks that the signed-in user owns the request, the status is active or answered, and the archive date has not passed.</p>
       </div>
      </details>
      <details class="source-example">
@@ -963,7 +963,7 @@ setRequests((previous) =&gt;
 setSavedRequests((previous) =&gt;
   previous.filter((saved) =&gt; saved.request_id !== requestId)
 );</code></pre>
-       <p class="source-explanation">After earlier confirmation and user checks, this code deletes a request by ID. Supabase applies the existing DELETE security policy. It checks for an error or an unexpected result, then removes the deleted request from the displayed request and saved-request lists.</p>
+       <p class="source-explanation">After confirmation and user checks, this code deletes a request by ID. Supabase applies the existing DELETE security policy. It checks for an error or an unexpected result, then removes the deleted request from the displayed request and saved-request lists.</p>
       </div>
      </details>
      </div>
