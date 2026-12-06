@@ -83,6 +83,23 @@
   .portfolio-gallery .portfolio-tile { transition: none; }
   .portfolio-gallery .portfolio-tile:hover { transform: none; }
 }
+
+/* Expandable, readable examples of real application source. */
+.source-examples{margin:32px 0 10px;display:grid;gap:18px}
+.source-examples h3{color:#f3eeff;margin:0 0 6px}
+.source-examples .source-intro{color:#c8bedf;line-height:1.65;margin:0 0 6px}
+.source-example{border:1px solid rgba(175,143,255,.33);border-radius:16px;overflow:hidden;background:#171129}
+.source-example summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;color:#f4efff;font-weight:700}
+.source-example summary::-webkit-details-marker{display:none}
+.source-example summary::after{content:'+';font-size:1.5rem;color:#bda0ff;line-height:1}
+.source-example[open] summary::after{content:'−'}
+.source-example summary:focus-visible{outline:3px solid #c0a5ff;outline-offset:-4px}
+.source-example .source-body{border-top:1px solid rgba(175,143,255,.24);padding:18px 20px}
+.source-example .source-path{font-family:monospace;color:#c4aaff;font-size:.84rem;overflow-wrap:anywhere;margin:0 0 12px}
+.source-example pre{margin:0 0 14px;padding:18px;background:#090716;color:#eee9f8;border:1px solid rgba(175,143,255,.2);border-radius:12px;overflow:auto;font-size:.82rem;line-height:1.6;white-space:pre;tab-size:2}
+.source-example code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.source-example .source-explanation{color:#ded5ef;margin:0;line-height:1.65}
+@media(max-width:600px){.source-example .source-body{padding:12px}.source-example pre{font-size:.74rem;padding:12px}}
   </style>
  </head>
  <body>
@@ -864,9 +881,93 @@
 4. PostgreSQL stores the record under rules based off access control.
 5. React confirms success and opens the request details.</code></pre>
      </div>
-     <p class="fine-print">
-      Implementation summary above. Real source-code excerpts will be added after selecting examples from the application repository; this is a description of the workflow, not copied code.
-     </p>
+     <div class="source-examples" id="real-code-examples">
+      <h3>Real code from Pray For Me</h3>
+      <p class="source-intro">These are short, lightly formatted excerpts from my React application and Supabase database policy. Select a panel to view the code and what it does.</p>
+     <details class="source-example" open>
+      <summary>01 / Submitting a prayer request</summary>
+      <div class="source-body">
+       <p class="source-path">src/pages/AddRequest/AddRequest.jsx · around lines 245–275</p>
+       <pre><code>// AddRequest.jsx — saves a new prayer request
+const { error: insertError } = await supabase
+  .from(&quot;prayer_requests&quot;)
+  .insert({
+    user_id: userData.user.id,
+    category_id: category.id,
+    title: formData.title.trim(),
+    details: formData.details.trim(),
+    visibility: formData.visibility,
+    scripture: formData.scripture.trim() || null,
+    is_anonymous: formData.anonymous,
+  });
+
+if (insertError) {
+  console.error(&quot;Request submission failed:&quot;, insertError);
+  setSubmitError(&quot;Unable to save your request. Please try again.&quot;);
+  return;
+}
+
+setFormData({ ...initialFormData });
+setErrors({});
+setSuccessMessage(&quot;Your prayer request was submitted successfully.&quot;);</code></pre>
+       <p class="source-explanation">This code saves the title, details, category, visibility, scripture, and anonymous setting to Supabase. It handles a failed insert and displays a confirmation when the submission succeeds.</p>
+      </div>
+     </details>
+     <details class="source-example">
+      <summary>02 / Protecting prayer requests with RLS</summary>
+      <div class="source-body">
+       <p class="source-path">Supabase → Database → Policies → public.prayer_requests · UPDATE</p>
+       <pre><code>-- Supabase policy: public.prayer_requests
+ALTER POLICY &quot;Users can update their own prayer requests&quot;
+ON public.prayer_requests
+TO authenticated
+USING (
+  (SELECT auth.uid()) = user_id
+  AND status IN (&#x27;active&#x27;, &#x27;answered&#x27;)
+  AND archive_at &gt; NOW()
+)
+WITH CHECK (
+  (SELECT auth.uid()) = user_id
+  AND status IN (&#x27;active&#x27;, &#x27;answered&#x27;)
+  AND archive_at &gt; NOW()
+);</code></pre>
+       <p class="source-explanation">This policy checks that the signed-in user owns the request, the status is active or answered, and the archive date has not passed. The SQL is reformatted from the policy editor for readability; other applicable policies must also be considered.</p>
+      </div>
+     </details>
+     <details class="source-example">
+      <summary>03 / Permanently deleting an archived request</summary>
+      <div class="source-body">
+       <p class="source-path">src/pages/Profile/Profile.jsx · around lines 521–558</p>
+       <pre><code>// Profile.jsx — deletes the selected request
+const { data, error: deleteError } = await supabase
+  .from(&quot;prayer_requests&quot;)
+  .delete()
+  .eq(&quot;id&quot;, requestId)
+  // Existing DELETE RLS verifies auth.uid() = user_id.
+  .select(&quot;id&quot;);
+
+if (deleteError) {
+  console.error(&quot;Unable to delete request:&quot;, deleteError);
+  setActionError(&quot;Unable to delete this request. Please try again.&quot;);
+  return;
+}
+
+if (data?.length !== 1) {
+  setActionError(&quot;The request could not be deleted. Please refresh and try again.&quot;);
+  return;
+}
+
+setRequests((previous) =&gt;
+  previous.filter((request) =&gt; request.id !== requestId)
+);
+setSavedRequests((previous) =&gt;
+  previous.filter((saved) =&gt; saved.request_id !== requestId)
+);</code></pre>
+       <p class="source-explanation">After earlier confirmation and user checks, this code deletes a request by ID. Supabase applies the existing DELETE security policy. It checks for an error or an unexpected result, then removes the deleted request from the displayed request and saved-request lists.</p>
+      </div>
+     </details>
+     </div>
+
     </div>
    </section>
    <!-- One section of the portfolio. -->
