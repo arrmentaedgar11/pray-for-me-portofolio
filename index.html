@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
  <!-- Browser settings and stylesheet. -->
  <head>
@@ -10,6 +10,19 @@
    Pray For Me | Senior Capstone Portfolio
   </title>
   <link href="styles.css" rel="stylesheet"/>
+  <style>
+   /* Screenshot and diagram gallery additions. */
+.portfolio-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:26px 0 36px}
+.portfolio-gallery .portfolio-tile{margin:0;background:rgba(26,19,52,.92);border:1px solid rgba(175,143,255,.24);border-radius:16px;padding:12px;overflow:hidden}
+.portfolio-gallery img{width:100%;height:240px;object-fit:contain;display:block;background:#f3f0e8;border-radius:10px}
+.portfolio-gallery figcaption{padding:12px 4px 3px;color:#d8d0ed;font-size:.92rem;line-height:1.5}
+.portfolio-gallery figcaption strong{color:#fff;display:block;margin-bottom:4px}
+.portfolio-gallery .portfolio-wide{grid-column:1/-1}
+.portfolio-gallery .portfolio-wide img{height:auto;max-height:530px;object-fit:contain}
+.portfolio-subheading{margin-top:38px;margin-bottom:12px;color:#f3efff}
+.portfolio-disclaimer{font-size:.9rem;color:#b9b0d3;line-height:1.6;margin:12px 0 18px}
+@media(max-width:760px){.portfolio-gallery{grid-template-columns:1fr}.portfolio-gallery .portfolio-wide{grid-column:auto}.portfolio-gallery img{height:auto;max-height:320px}}
+  </style>
  </head>
  <body>
   <a class="skip" href="#main">
@@ -84,13 +97,13 @@
         community
        </span>
        <br/>
-       of support, and encouragment.
+       of support, and encouragement.
        <span class="hero-period">
         .
        </span>
       </h1>
       <p class="lead">
-       From the system design to production deployment &mdash; a full-stack overview of 
+       From the system design to production deployment &mdash; a full-stack overview of
        <strong>
         Pray For Me
        </strong>
@@ -166,7 +179,7 @@
         <div class="status">
          <span class="live-dot">
          </span>
-          Deployment
+         Deployment
          <span class="status-date">
           2026 RELEASE
          </span>
@@ -253,13 +266,13 @@
         TEST RECORD
        </span>
        <strong>
-        46
+        45
         <span>
          /46
         </span>
        </strong>
        <small>
-        documented cases passing
+        documented test cases passing
        </small>
       </div>
      </div>
@@ -278,7 +291,7 @@
      </div>
      <div>
       <strong>
-       32 / 32
+       31 / 32
       </strong>
       <span>
        Stories completed
@@ -294,7 +307,7 @@
      </div>
      <div>
       <strong>
-       46
+       45
       </strong>
       <span>
        Passing test cases
@@ -313,7 +326,7 @@
        From Idea to Production.
       </h2>
       <p>
-       Many people need encouragement but find it difficult to ask for prayer. This project makes connnection possible through a thoughtfully designed web application. 
+       Many people need encouragement but find it difficult to ask for prayer. This project makes connection possible through a thoughtfully designed web application.
       </p>
      </div>
      <div class="feature-grid">
@@ -443,7 +456,7 @@
         Key design decisions
        </h3>
        <p>
-       React helps keep the website organized and makes it easier to reuse code. Supabase handles user logins, while PostgreSQL stores the data and uses security rules to protect private information.
+        React helps keep the website organized and makes it easier to reuse code. Supabase handles user logins, while PostgreSQL stores the data and uses security rules to protect private information.
        </p>
       </article>
       <!-- One information card. -->
@@ -452,12 +465,53 @@
         Architecture artifacts
        </h3>
        <p>
-       Project diagrams include the database design, how users interact with the application, how prayer requests are submitted, the registration process, the website layout, and how the different parts of the system work together.
-       </p>
-       <p class="note">
-        Project diagrams will be included here as approved assets before final submission.
+        Project diagrams include the database design, how users interact with the application, how prayer requests are submitted, the registration process, the website layout, and how the different parts of the system work together.
        </p>
       </article>
+     </div>
+     <h3 class="portfolio-subheading">
+      System design diagrams
+     </h3>
+     <p class="portfolio-disclaimer">
+      These diagrams document both the final web architecture and earlier planning. Some design diagrams include proposed features that were deferred.
+     </p>
+     <div class="portfolio-gallery">
+      <figure class="portfolio-tile portfolio-wide">
+       <img alt="Physical solution design showing browser, React application, Supabase and PostgreSQL" loading="lazy" src="images/physical-solution.png"/>
+       <figcaption>
+        <strong>
+         Physical solution diagram
+        </strong>
+        Shows the final browser-based application and how it communicates with Supabase.
+       </figcaption>
+      </figure>
+      <figure class="portfolio-tile">
+       <img alt="Application sitemap showing authentication, home, requests, activity, profile, and administrator areas" loading="lazy" src="images/sitemap.png"/>
+       <figcaption>
+        <strong>
+         Application sitemap
+        </strong>
+        Shows the navigation and planned pages of the application.
+       </figcaption>
+      </figure>
+      <figure class="portfolio-tile">
+       <img alt="Use-case diagram showing visitor, registered user, administrator, and authentication interactions" loading="lazy" src="images/use-case.png"/>
+       <figcaption>
+        <strong>
+         Use-case diagram
+        </strong>
+        Shows user roles and planned interactions. Some administrative capabilities are part of the earlier design.
+       </figcaption>
+      </figure>
+      <figure class="portfolio-tile portfolio-wide">
+       <img alt="Logical system design with React application, Supabase services, and planned capabilities" loading="lazy" src="images/logical-design.png"/>
+       <figcaption>
+        <strong>
+         Logical design (planning)
+        </strong>
+        Documents the system's design goals. Push and email notifications are future work, not shipped features.
+       </figcaption>
+      </figure>
      </div>
     </div>
    </section>
@@ -549,6 +603,50 @@
        </p>
       </article>
      </div>
+     <h3 class="portfolio-subheading">
+      Screenshots of the working application
+     </h3>
+     <p class="portfolio-disclaimer">
+      Screenshots taken from the deployed Pray For Me application using test accounts and example requests.
+     </p>
+     <div class="portfolio-gallery">
+      <figure class="portfolio-tile portfolio-wide">
+       <img alt="Pray For Me dashboard with activity summary and prayer statistics" loading="lazy" src="images/dashboard.png"/>
+       <figcaption>
+        <strong>
+         Dashboard
+        </strong>
+        The home page shows activity, prayer statistics, and community updates.
+       </figcaption>
+      </figure>
+      <figure class="portfolio-tile">
+       <img alt="Add Prayer Request form with title, category, visibility, scripture, and anonymous option" loading="lazy" src="images/add-request.png"/>
+       <figcaption>
+        <strong>
+         Add Prayer Request
+        </strong>
+        Users create requests and choose whether they are public, private, or anonymous.
+       </figcaption>
+      </figure>
+      <figure class="portfolio-tile">
+       <img alt="Prayer request details with scripture, comments, save, and I Prayed actions" loading="lazy" src="images/request-details.png"/>
+       <figcaption>
+        <strong>
+         Prayer Request Details
+        </strong>
+        Users can read requests, comment, save a request, and select I Prayed.
+       </figcaption>
+      </figure>
+      <figure class="portfolio-tile portfolio-wide">
+       <img alt="User profile page showing prayer summary and archived request navigation" loading="lazy" src="images/profile.png"/>
+       <figcaption>
+        <strong>
+         Profile
+        </strong>
+        Users can view their prayer activity and manage saved and archived requests.
+       </figcaption>
+      </figure>
+     </div>
     </div>
    </section>
    <!-- One section of the portfolio. -->
@@ -608,13 +706,25 @@
          Do not share account credentials or secret API keys.
         </li>
         <li>
-         Handle unexpected permissions or access errors after review. 
+         Handle unexpected permissions or access errors after review.
+        </li>
        </ol>
       </article>
      </div>
      <p class="fine-print">
-      The security testing confirmed that regular users were denied privileged administrator database actions. 
+      The security testing confirmed that regular users were denied privileged administrator database actions.
      </p>
+     <div class="portfolio-gallery">
+      <figure class="portfolio-tile portfolio-wide">
+       <img alt="Pray For Me administrator dashboard with statistics and request moderation controls" loading="lazy" src="images/admin-dashboard.png"/>
+       <figcaption>
+        <strong>
+         Administrator dashboard
+        </strong>
+        Authorized administrators can review prayer requests and use content moderation controls.
+       </figcaption>
+      </figure>
+     </div>
     </div>
    </section>
    <!-- One section of the portfolio. -->
@@ -641,7 +751,7 @@
         React + JavaScript
        </h3>
        <p>
-       Modular pages implemented for registration, prayer requests, request details, profiles, and community interactions.
+        Modular pages implemented for registration, prayer requests, request details, profiles, and community interactions.
        </p>
       </article>
       <!-- One information card. -->
@@ -694,7 +804,7 @@
 5. React confirms success and opens the request details.</code></pre>
      </div>
      <p class="fine-print">
-      This sequence describes the verified design; it is not presented as copied application source. For the final rubric, add 2&ndash;3 brief real code excerpts from the repository with a plain-language explanation of each.
+      Implementation summary above. Real source-code excerpts will be added after selecting examples from the application repository; this is a description of the workflow, not copied code.
      </p>
     </div>
    </section>
@@ -715,9 +825,9 @@
      <div class="result-layout">
       <div class="result-big">
        <strong>
-        46
+        45
         <span>
-         / 46
+         /46
         </span>
        </strong>
        <p>
@@ -734,7 +844,7 @@
          Cross-browser
         </b>
         <span>
-         Chrome &middot; Edge &middot;  Safari &mdash; passed in manual testing
+         Chrome &middot; Edge &middot; Firefox &middot; Safari &mdash; passed in manual testing
         </span>
        </div>
        <div>
@@ -750,7 +860,7 @@
          Delivery
         </b>
         <span>
-         32 of 32 user stories completed (96.9%)
+         31 of 32 user stories completed (96.9%)
         </span>
        </div>
        <div>
@@ -819,9 +929,8 @@
     </div>
     <div>
      <p>
-      Built with purpose. 
+      Built with purpose.
      </p>
-     
     </div>
    </div>
   </footer>
